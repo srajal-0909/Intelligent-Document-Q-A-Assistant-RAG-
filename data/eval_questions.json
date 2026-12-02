@@ -1,0 +1,114 @@
+[
+  {
+    "id": "q01",
+    "question": "How long is an access token valid before expiring?",
+    "expected_source": "authentication_and_sso.md",
+    "expected_section": "Token Lifetimes and Refresh Flow",
+    "reference_answer": "Access tokens are signed RS256 JWTs with a 15-minute TTL."
+  },
+  {
+    "id": "q02",
+    "question": "What happens when a refresh token is reused?",
+    "expected_source": "authentication_and_sso.md",
+    "expected_section": "Token Lifetimes and Refresh Flow",
+    "reference_answer": "Refresh tokens are single-use and rotating; detecting reuse invalidates the previous token family."
+  },
+  {
+    "id": "q03",
+    "question": "How do workspace owners log in if SAML SSO is enforced?",
+    "expected_source": "authentication_and_sso.md",
+    "expected_section": "Enterprise SAML 2.0 and OIDC SSO",
+    "reference_answer": "Workspace owners retain a hardware MFA break-glass login path even when SSO disables password logins."
+  },
+  {
+    "id": "q04",
+    "question": "What is the overlap window when rotating a service account API key?",
+    "expected_source": "authentication_and_sso.md",
+    "expected_section": "Service Account API Keys",
+    "reference_answer": "Rotating an API key allows a configurable 48-hour dual-key overlap window."
+  },
+  {
+    "id": "q05",
+    "question": "What is the rate limit and burst capacity for Starter plans?",
+    "expected_source": "api_rate_limits.md",
+    "expected_section": "Token Bucket Tiers",
+    "reference_answer": "Starter plans receive 120 requests per minute with a burst capacity of 30 requests."
+  },
+  {
+    "id": "q06",
+    "question": "Which HTTP status code and retry header are returned when rate limited?",
+    "expected_source": "api_rate_limits.md",
+    "expected_section": "Rate-Limit Response Headers",
+    "reference_answer": "The gateway returns HTTP 429 Too Many Requests with a Retry-After header."
+  },
+  {
+    "id": "q07",
+    "question": "What are the limits for the bulk ingestion endpoint?",
+    "expected_source": "api_rate_limits.md",
+    "expected_section": "Batch Endpoints and Ingestion Caps",
+    "reference_answer": "The bulk ingestion endpoint accepts up to 500 records per request or 2 MB compressed payload size."
+  },
+  {
+    "id": "q08",
+    "question": "How long are application logs kept in hot and cold storage?",
+    "expected_source": "data_retention_policy.md",
+    "expected_section": "Default Storage Retention Windows",
+    "reference_answer": "Application logs are kept for 90 days in hot searchable storage and 275 days in cold object storage (365 days total)."
+  },
+  {
+    "id": "q09",
+    "question": "Within how many hours are vector stores compacted after a GDPR erasure request?",
+    "expected_source": "data_retention_policy.md",
+    "expected_section": "Deletion Requests and Tombstones",
+    "reference_answer": "Vector stores receive tombstone markers and complete compaction during the nightly rebuild within 72 hours."
+  },
+  {
+    "id": "q10",
+    "question": "What encryption standard is used for data at rest?",
+    "expected_source": "data_retention_policy.md",
+    "expected_section": "Encryption Standards",
+    "reference_answer": "Data at rest uses AES-256-GCM with envelope encryption managed via AWS KMS."
+  },
+  {
+    "id": "q11",
+    "question": "What is the initial acknowledgment target for a SEV-1 incident?",
+    "expected_source": "incident_response_runbook.md",
+    "expected_section": "Severity Classification",
+    "reference_answer": "SEV-1 incidents require initial acknowledgment within 10 minutes and status updates every 30 minutes."
+  },
+  {
+    "id": "q12",
+    "question": "When must a blameless postmortem be drafted after an incident?",
+    "expected_source": "incident_response_runbook.md",
+    "expected_section": "Post-Incident Review",
+    "reference_answer": "Postmortems are mandatory for SEV-1 and SEV-2 incidents and must be drafted within 48 hours of resolution."
+  },
+  {
+    "id": "q13",
+    "question": "What triggers an automatic canary rollback during deployment?",
+    "expected_source": "deployment_and_rollbacks.md",
+    "expected_section": "Canary Rollout Stages",
+    "reference_answer": "Argo Rollouts aborts promotion if HTTP 5xx errors exceed 0.5% or p99 latency increases by more than 40%."
+  },
+  {
+    "id": "q14",
+    "question": "What command triggers an immediate manual rollback in production?",
+    "expected_source": "deployment_and_rollbacks.md",
+    "expected_section": "Manual Emergency Rollback",
+    "reference_answer": "Run kubectl argo rollouts undo api-gateway -n prod to revert within 45 seconds."
+  },
+  {
+    "id": "q15",
+    "question": "What SLA credit applies if monthly uptime drops below 99.0%?",
+    "expected_source": "billing_and_slas.md",
+    "expected_section": "Uptime Service Level Agreement",
+    "reference_answer": "Monthly uptime below 99.0% qualifies for a 25% service credit."
+  },
+  {
+    "id": "q16",
+    "question": "How long is the overage grace buffer before ingestion throttling begins?",
+    "expected_source": "billing_and_slas.md",
+    "expected_section": "Overages and Grace Buffers",
+    "reference_answer": "Workspaces enter a 48-hour soft grace buffer before ingestion throttling begins."
+  }
+]

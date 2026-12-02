@@ -1,0 +1,47 @@
+{
+  "num_documents": 6,
+  "fixed_chunks": 40,
+  "semantic_chunks": 24,
+  "retrieval_comparison": [
+    {
+      "chunking_strategy": "Fixed-Size (380 chars)",
+      "num_queries": 16,
+      "mrr": 1.0,
+      "avg_latency_ms": 39.71,
+      "hit@1": 1.0,
+      "precision@1": 1.0,
+      "hit@3": 1.0,
+      "precision@3": 0.8125,
+      "hit@4": 1.0,
+      "precision@4": 0.7656,
+      "num_chunks": 40
+    },
+    {
+      "chunking_strategy": "Semantic + Section Chunking",
+      "num_queries": 16,
+      "mrr": 0.9375,
+      "avg_latency_ms": 15.27,
+      "hit@1": 0.875,
+      "precision@1": 0.875,
+      "hit@3": 1.0,
+      "precision@3": 0.75,
+      "hit@4": 1.0,
+      "precision@4": 0.7031,
+      "num_chunks": 24
+    }
+  ],
+  "qa_averages": {
+    "citation_hit@1": 0.875,
+    "citation_hit@k": 1.0,
+    "mean_answer_token_f1": 0.4638,
+    "mean_answer_cosine_sim": 0.5693
+  },
+  "conversational_memory_check": {
+    "turn1_question": "What is the API rate limit for Starter plans?",
+    "turn1_answer": "120 requests per minute with a burst capacity of 30 requests",
+    "turn2_question": "What about Enterprise plans?",
+    "turn2_standalone_query": "What is the API rate limit for Starter plans? What about Enterprise plans?",
+    "turn2_answer": "a burst capacity of 30 requests",
+    "turn2_top_source": "api_rate_limits.md"
+  }
+}
